@@ -28,22 +28,22 @@ It is formulated as a **linear program (LP)** and, when chargers are shared, a *
 
 **Decision variables:** $p_{it} \ge 0$ (charging power), $g_t^{+}, g_t^{-} \ge 0$ (grid import / export), $\hat{P}$ (peak import), $u_i \ge 0$ (energy shortfall). When chargers are shared, a binary $x_{it}$ says whether car $i$ holds a charger in slot $t$.
 
-$$
-\min \;\; \sum_t \Delta t\,\big(\pi_t\, g_t^{+} - \pi^{\text{feed}}\, g_t^{-}\big) \;+\; \frac{c^{\text{demand}}}{30}\,\hat{P} \;+\; M \sum_i u_i
-$$
+```math
+\min \sum_t \Delta t \left( \pi_t \, g_t^{+} - \pi^{\mathrm{feed}} g_t^{-} \right) + \frac{c^{\mathrm{demand}}}{30} \hat{P} + M \sum_i u_i
+```
 
 subject to
 
-$$
+```math
 \begin{aligned}
-&\textstyle\sum_{t \in A_i} \eta_i\, p_{it}\, \Delta t + u_i \;\ge\; E_i && \text{every car gets its energy}\\
-&0 \le p_{it} \le \bar{p}_i \;\; (t \in A_i), \qquad p_{it} = 0 \;\; (t \notin A_i) && \text{only while plugged in}\\
-&g_t^{+} - g_t^{-} = L_t - S_t + \textstyle\sum_i p_{it} && \text{site power balance}\\
-&g_t^{+} \le G, \qquad g_t^{-} \le G && \text{grid connection limit}\\
-&\hat{P} \ge g_t^{+} && \text{peak for the demand charge}\\
-&\textstyle\sum_i x_{it} \le K, \qquad \underline{p}\, x_{it} \le p_{it} \le \bar{p}_i\, x_{it}, \qquad x_{it} \in \{0,1\} && \text{shared chargers (MILP)}
+&\textstyle\sum_{t \in A_i} \eta_i \, p_{it} \, \Delta t + u_i \ge E_i && \text{(energy)}\\
+&0 \le p_{it} \le \bar{p}_i \ \ (t \in A_i), \quad p_{it} = 0 \ \ (t \notin A_i) && \text{(availability)}\\
+&g_t^{+} - g_t^{-} = L_t - S_t + \textstyle\sum_i p_{it} && \text{(power balance)}\\
+&g_t^{+} \le G, \quad g_t^{-} \le G && \text{(grid limit)}\\
+&\hat{P} \ge g_t^{+} && \text{(peak)}\\
+&\textstyle\sum_i x_{it} \le K, \quad \underline{p} \, x_{it} \le p_{it} \le \bar{p}_i \, x_{it}, \quad x_{it} \in \{0, 1\} && \text{(shared chargers, MILP)}
 \end{aligned}
-$$
+```
 
 Where:
 - $\pi_t$ is the time-of-use price and $\pi^{\text{feed}}$ the price paid for exported solar.
